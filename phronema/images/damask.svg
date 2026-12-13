@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="244" height="308" viewBox="0 0 244 308">
+  <rect width="244" height="308" fill="#1b1817"/>
+  <defs>
+    <g id="leaf">
+      <path d="M0 0C-17-13-8-24-12-34Q-6-33-5-29Q-7-38 0-48Q7-38 5-29Q6-33 12-34C8-24 17-13 0 0"/>
+      <path fill="#1b1817" d="M0 0Q-2-17 0-34Q2-17 0 0"/>
+    </g>
+    <g id="spray">
+      <path d="M0 56C26 37 6 6 29-17C42-31 66-22 61-5C56 12 34 5 42-7C44-10 49-9 50-4C54-4 55-15 46-16C24-19 25 21 18 35Q14 45 0 56"/>
+      <path d="M5 42C20 7-2 4 16-24Q16-14 24-28C25-17 13-10 14 3C16 16 20 24 5 42M21 30C24 6 36-1 40 12C44 7 57 8 61 15Q51 13 47 22Q41 29 35 23Q37 28 29 30Q31 24 38 18Q28 20 21 30"/>
+      <path d="M11 49Q15 40 23 36C38 28 50 39 67 17C65 44 47 40 46 49Q42 47 42 43Q40 57 27 54Q28 49 36 45Q20 45 11 49"/>
+      <path d="M1 73C18 49 51 71 72 37C61 72 30 59 19 69C25 69 31 73 29 80Q23 75 17 77Q8 80 1 73"/>
+      <path d="M3 86Q17 75 27 87Q15 85 15 93Q8 94 3 86"/>
+      <path d="M0-56C5-81 28-80 31-66C33-59 23-50 19-59Q17-64 23-65C18-74 4-63 0-56"/>
+      <path d="M5-53Q18-58 22-50Q28-46 36-53Q34-40 25-40Q25-37 28-35Q12-34 5-53"/>
+      <path d="M0-85C25-109 64-86 51-57C47-49 31-48 34-60Q36-65 42-61C48-76 20-96 0-85"/>
+      <path d="M49-35C72-56 49-85 79-85C72-78 78-74 69-65Q81-72 84-64C67-61 72-40 49-35"/>
+      <path d="M57-28C98-40 75-78 103-79C122-80 122-57 110-58C106-58 104-64 109-67C103-74 95-66 90-51Q79-27 57-28"/>
+      <circle cx="70" cy="-12" r="3"/>
+      <circle cx="79" cy="-22" r="2"/>
+      <use xlink:href="#leaf" transform="translate(0 -89) rotate(27) scale(.65)"/>
+    </g>
+    <g id="flower" fill="#2b2521">
+      <use xlink:href="#spray"/>
+      <use xlink:href="#spray" transform="scale(-1 1)"/>
+      <use xlink:href="#leaf" y="-2"/>
+      <use xlink:href="#leaf" transform="translate(0 -90) scale(.8)"/>
+      <path d="M0 2Q-11 17 0 39Q11 17 0 2M0 44L9 54L0 69L-9 54Z"/>
+      <circle cy="76" r="4"/>
+    </g>
+  </defs>
+  <use xlink:href="#flower" x="122" y="154"/>
+  <use xlink:href="#flower"/>
+  <use xlink:href="#flower" x="244"/>
+  <use xlink:href="#flower" y="308"/>
+  <use xlink:href="#flower" x="244" y="308"/>
+</svg>

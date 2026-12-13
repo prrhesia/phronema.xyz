@@ -1,0 +1,358 @@
+@font-face {
+  font-family: Hobbiton;
+  src: url("hobbiton.woff2") format("woff2");
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #1b1817 url(images/damask.svg) center / 196px auto;
+  color: #f4debd;
+  font: bold clamp(18px, 1.67vw, 22px)/1.4 "Times New Roman", serif;
+  text-shadow: 2px 2px 1px black;
+}
+.layout {
+  width: min(1160px, 93%);
+  min-height: 100svh;
+  margin: auto;
+  padding: clamp(28px, 6vh, 76px) 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 2.82fr) 1fr;
+  grid-template-rows: auto auto;
+  gap: 26px 3.5%;
+  align-content: center;
+  align-items: start;
+}
+.frame, .picture {
+  background: #30241f;
+  box-shadow: 0 0 0 3px #100c0b, 8px 9px 0 2px #090706;
+  border: 3px double #ad8552;
+}
+nav {
+  display: grid;
+  padding: .65em .6em;
+  font-size: clamp(18px, 2.1vw, 28px);
+  gap: .19em;
+}
+nav a { text-decoration: none; color: #f4debd; white-space: nowrap }
+a, summary { color: lightsalmon; text-underline-offset: .14em }
+a:hover, summary:hover, [aria-current] { color: #ffbe70 }
+a:focus-visible, summary:focus-visible { outline: 2px solid bisque; outline-offset: 4px }
+main { text-align: center; padding: 30px 6%; min-width: 0; overflow-wrap: anywhere }
+main > :last-child { margin-bottom: .4em }
+.crest {
+  display: block;
+  width: 108px;
+  height: auto;
+  margin: 0 auto 12px;
+  filter: contrast(1.18) sepia(.34) drop-shadow(2px 3px 0 #0e0806) drop-shadow(1px 3px 4px #120804a6);
+}
+h1 {
+  font: normal clamp(48px, 5.7vw, 79px)/1.2 Hobbiton, serif;
+  margin: 8px auto;
+  color: bisque;
+  text-shadow: 4px 4px black;
+}
+.motto, footer { font-style: italic; color: burlywood; text-align: center }
+.motto { margin: 12px auto; font-size: .94em; text-wrap: balance }
+.rule { display: flex; align-items: center; gap: 20px; justify-content: center; color: burlywood; font-size: 30px }
+.rule:before, .rule:after { content: ""; height: 1px; background: #a98054; width: 36% }
+.picture { display: block; padding: 3px; background: #160f0c }
+.picture:hover { border-color: bisque }
+.picture img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover }
+.layout > .picture img, .right .picture:first-child img { aspect-ratio: 4/5 }
+.left, .right { display: grid; gap: clamp(20px, 4vh, 40px); grid-row: 1/3; min-width: 0 }
+.right { grid-column: 3; padding-top: 1em }
+.left { grid-column: 1 }
+.favorites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 88px));
+  gap: 5px;
+  padding: 10px;
+  justify-self: center;
+  max-width: 100%;
+}
+.favorites img { display: block; width: 100%; height: auto }
+@media (max-width: 1050px) {
+  .favorites { grid-template-columns: 88px }
+}
+@media (max-width: 749px) {
+  .favorites { grid-row: 3; align-self: center }
+}
+.share { display: grid; gap: 4px; width: fit-content; padding: 9px; margin: 0 auto }
+.share img, .buttons img { display: block }
+.home main { margin-top: clamp(20px, 5vh, 70px) }
+footer { grid-column: 2; font-size: clamp(16px, 1.5vw, 20px); word-spacing: .12em }
+footer a { color: inherit; text-decoration: underline; text-underline-offset: .14em }
+
+/* Interior pages */
+.inner { min-height: 435px }
+.inner h1 { font-size: clamp(38px, 4vw, 56px); margin: 12px auto 26px }
+.inner h2 { font-size: 1.26em; color: burlywood; margin: 1.1em 0 .2em }
+.inner h2 + p { margin: .35em auto }
+.gallery, .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px auto }
+.gallery a { width: 47%; text-decoration: none }
+figure { margin: 0; border: 1px solid #926d46; background: #211915 }
+.gallery img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block }
+figcaption { padding: 6px; font-style: italic }
+code { display: block; overflow-wrap: anywhere; font-size: 15px; font-weight: normal }
+details { margin-top: 24px }
+summary { cursor: pointer }
+
+/* Keep the menu visible without a script or a scrolling pane. */
+@media (max-width: 900px) {
+  .layout { column-gap: 2.75%; grid-template-columns: 1fr minmax(0, 2.64fr) 1fr }
+  main { padding: 22px 5% }
+  .crest { width: 90px }
+  .home main { margin-top: 12px }
+}
+@media (max-width: 749px) {
+  .layout {
+    width: min(calc(100% - 44px), 600px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+    padding: 22px 0 30px;
+  }
+  .left, .right { display: contents }
+  nav, main, footer { grid-column: 1/-1 }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 17px }
+  .home main { margin: 0 }
+  .picture, .share { grid-row: 3; width: 100%; margin: 0; align-self: center }
+  .right .picture:first-child img, .layout > .picture img { aspect-ratio: 4/3 }
+  .ridge, .share { grid-row: 4 }
+  .share { width: fit-content; justify-self: center }
+  .layout > .picture { grid-column: 1/-1; width: 58%; justify-self: center }
+  .inner { min-height: 320px }
+  footer { font-size: clamp(14px, 4vw, 18px) }
+}
+@media (max-width: 440px) {
+  nav { gap: 8px 12px; font-size: 16px }
+  h1 { font-size: 13vw }
+  .gallery a { width: 100% }
+  .inner h1 { font-size: 9vw }
+}
+
+/* Contact methods and donation links */
+.logo { vertical-align: -.23em; margin-right: .32em; filter: drop-shadow(1px 2px 1px #100c0b) }
+.correspondence { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; min-width: 0 }
+.qr { display: block; padding: 9px; text-align: center; text-decoration: none }
+.qr:hover { border-color: bisque }
+.qr img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 6px; background: white; padding: 5% }
+summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
+.contact code {
+  margin: 12px auto;
+  padding: 11px 14px;
+  color: #b6d29a;
+  background: #191310;
+  border: 1px solid #735338;
+  box-shadow: inset 0 2px 5px #0c0907;
+  text-shadow: none;
+  line-height: 1.55;
+  user-select: all;
+}
+.contact details p { margin-bottom: 0 }
+@media (max-width: 749px) {
+  .correspondence { grid-column: 1/-1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+}
+@media (max-width: 540px) {
+  .correspondence { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .qr:first-child { grid-column: 1/-1; justify-self: center; width: min(220px, 100%) }
+  .qr { padding: 6px }
+}
+
+/* Button collection and the smaller sets under each menu */
+.favorites, .share { background: #241b16; gap: 7px; padding: 12px }
+:is(.buttons, .favorites, .share) a {
+  display: block;
+  box-shadow: 0 0 0 1px #130d09, 0 0 0 2px #715637, 2px 3px 0 1px #120b07;
+}
+:is(.buttons, .favorites, .share) a:is(:hover, :focus-visible) {
+  outline: 2px solid #ffca89;
+  outline-offset: 1px;
+  filter: brightness(1.12);
+}
+@media (max-width: 749px) {
+  .layout:not(.home) .favorites { grid-column: 1/-1; grid-template-columns: repeat(2, 88px) }
+  .layout > .picture { grid-row: 4 }
+}
+
+.home main a, .inner a[href="contact.html"] { font-style: italic }
+
+.contact code a { color: inherit }
+.contact code a:hover { color: #e0f2bd }
+.service-list { margin: 0; text-align: left }
+.service-list div { padding: .9em .35em; border-bottom: 1px solid #725438 }
+.service-list div:last-child { border: none }
+.service-list dt { font-size: 1.13em }
+.service-list dd { margin: .18em 0 0 1.8em; font-size: .92em; font-weight: normal }
+.service-list small { display: block; font-size: .85em; margin-top: .2em; color: burlywood }
+.service-list a { display: block }
+.service-list a:hover { text-decoration-thickness: 2px }
+.service-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1em; row-gap: .35em; font-size: .94em }
+.service-links a { white-space: nowrap }
+/* Separate the service shortcuts from the welcome text. */
+.service-links {
+  margin: 1.05em auto;
+  padding: .78em .65em;
+  border: 1px solid #8c6945;
+  background: #191310;
+  box-shadow: inset 0 2px 6px #0c0907, 0 1px #493525;
+  gap: .6em 1em;
+}
+.home .service-links a { font-style: normal; font-size: .94em }
+@media (max-width: 1150px) {
+  .service-links { display: grid; grid-template-columns: auto auto; justify-content: space-evenly; text-align: left }
+}
+@media (max-width: 390px) {
+  .service-links { font-size: 15px; gap: .7em .5em; padding-inline: .35em }
+}
+@media (max-width: 345px) {
+  .service-links { grid-template-columns: auto }
+}
+
+/* Photo prints. The grain stays in the frame so full images open cleanly. */
+.picture { position: relative; isolation: isolate }
+.picture img { filter: saturate(.74) sepia(.13) contrast(1.08) }
+.picture::after {
+  content: ""; position: absolute; inset: 6px;
+  background: url(images/grain.svg); mix-blend-mode: overlay;
+  opacity: .48; pointer-events: none;
+}
+.picture.gallop img { aspect-ratio: 1.12 }
+.picture.music img { object-position: center bottom }
+/* Stagger each pair without clipping portrait photographs. */
+.album .gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(32px, 4vw, 64px) 9%;
+  align-items: center;
+  padding: 12px 0 28px;
+}
+.album .gallery a { width: 100%; box-shadow: 6px 7px #100c0b }
+.gallery .picture:nth-child(even) { transform: translateY(22px) }
+.album .gallery .pavilion { width: 91% }
+.album .gallery .winter { margin-top: 15% }
+.album .gallery .night { width: 100%; justify-self: end }
+.album .gallery .gallop { width: 88%; justify-self: center }
+.album .gallery .music { width: 84%; justify-self: center }
+.album .gallery .pines { width: 90%; max-width: 248px; justify-self: end }
+.gallery .picture img, .layout > .picture.night img { aspect-ratio: auto; height: auto; object-fit: contain }
+.gallery .picture::after { bottom: 2.5em }
+.picture.pines::after { opacity: .12 }
+.gallery figcaption {
+  color: #36251a; background: #ead6b6; padding: .52em .25em;
+  font: bold italic clamp(16px,1.35vw,20px)/1.25 Georgia,serif;
+  text-shadow: none; text-wrap: balance;
+}
+@media (max-width: 540px) {
+  .album .gallery { display: flex; flex-direction: column; gap: 24px }
+  .album .gallery .picture { width: 86%; margin: 0; transform: none; align-self: flex-start }
+  .album .gallery .picture:nth-child(even) { align-self: flex-end }
+}
+@media (min-width: 750px) {
+  .album main { grid-column: 2/4; width: min(100%, 760px) }
+  .album footer { grid-column: 2/4; width: min(100%, 760px) }
+  .home { padding-block: 30px }
+  .home main { margin-top: clamp(74px, 11vh, 130px); padding-block: 18px }
+  .home main p { margin-block: .75em }
+  .home .left { gap: clamp(52px, 8vh, 88px) }
+  .home .favorites { justify-self: end; margin-right: 0 }
+  .home .lower { width: 89%; margin-left: -3% }
+  .home .right { gap: clamp(64px, 10vh, 110px); padding-top: 1.6em }
+  .home .rider { width: 88%; justify-self: start; margin-left: 2% }
+  .home .offset { width: 80%; margin-left: 0; grid-row: 3 }
+  .home .offset img { aspect-ratio: 1; object-position: center 53% }
+  .home .share { margin: 0 0 0 auto }
+  .side { margin-top: 4em; width: 94%; justify-self: end }
+  .side.night { margin-top: 8em }
+  .correspondence { justify-items: center }
+  .correspondence .qr { width: 93% }
+  .correspondence .qr:nth-child(2) { justify-self: start; margin-left: -5% }
+  .correspondence .qr:last-child { justify-self: end; margin-right: 0 }
+}
+@media (max-width: 749px) {
+  .home .lower { grid-row: 5; grid-column: 1/-1; width: 82%; justify-self: end }
+  .home .offset { grid-row: 4 }
+  .home .right .rider img { aspect-ratio: 3/4 }
+  .album .gallery { gap: 18px 6% }
+  .album .gallery a { grid-row: auto }
+  .gallery figcaption { font-size: 15px }
+
+}
+@media (min-width: 750px) and (max-height: 780px) {
+  .home { padding-block: 20px }
+  .home main { margin-top: 66px; padding-block: 14px }
+  .home .crest { width: 90px; margin-bottom: 6px }
+  .home h1 { font-size: clamp(48px, 5vw, 68px) }
+
+}
+
+@media (min-width: 1060px) {
+  .layout:not(.album) {
+    width: min(94%, 1440px);
+    grid-template-columns: minmax(0,1fr) min(49vw,635px) minmax(0,1fr);
+    column-gap: clamp(48px, 6vw, 110px);
+  }
+  .left, .right, .side, .correspondence { width: 100%; max-width: 225px }
+  .left { justify-self: start }
+  .right, .correspondence { justify-self: end }
+  .home .right { padding-top: 4.8vh }
+  .home .offset { margin-left: -10% }
+  .home .lower { margin-left: 16% }
+  .home .favorites { justify-self: start }
+  .layout.home nav { width: fit-content; padding: .5em; gap: .08em }
+  .layout:not(.album) nav { font-size: min(2vw,28px) }
+}
+
+@media (min-width:750px) and (max-width:1059px) {
+  .layout.home { width: 95%; grid-template-columns: 1fr 50vw 1fr; column-gap: 4.5vw }
+  .home nav { padding: .5em; font-size: 2.05vw }
+  .home .favorites { grid-template-columns: repeat(2,minmax(0,88px)); padding: 8px }
+  .home .lower { justify-self: end; margin: 0 }
+  .home .rider { margin: 0 }
+  .home .right { gap: 12vh }
+  .home .left { gap: 9vh }
+}
+
+/* The website remains usable with scripting disabled. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+#transport { white-space: nowrap; color: #b6d29a }
+footer { min-width: 0; line-height: 1.65; text-wrap: balance }
+.bio a, .bio .host { font-style: italic }
+.bio .host { color: #eac283 }
+.service-list small a { text-decoration: underline; color: #efc390; overflow-wrap: anywhere; width: fit-content; max-width: 100% }
+.service-list small a:hover { color: bisque }
+.prints { display: grid; width: 100%; max-width: 230px; justify-self: end; min-width: 0; gap: clamp(46px,9vh,112px); padding-top: 2em }
+.prints .picture { width: 87%; justify-self: end }
+.prints .picture:last-child { width: 78%; justify-self: start }
+.prints img, .album .gallery .picture img, .home .willows img { aspect-ratio: auto; height: auto; object-fit: contain }
+.prints.ramparts-pair { padding-top: .5em }
+.prints.ramparts-pair .picture:first-child { width: 100% }
+.prints.tower-pair { padding-top: 4em }
+.prints.tower-pair .tower, .prints.raindrops-pair .raindrops { justify-self: start }
+.prints.tower-pair .night, .prints.raindrops-pair .gallop { justify-self: end }
+@media (min-width: 750px) {
+  .album .gallery .rider { width: 74%; justify-self: center }
+  .album .gallery .raindrops, .album .gallery .tower { width: 88%; justify-self: center }
+  .album .gallery .reflection { width: 95%; justify-self: end }
+  .prints .picture:last-child { margin-left: -5% }
+  .prints .night, .prints .gallop { margin-left: 0 }
+}
+@media (max-width: 749px) {
+  .prints { grid-column: 1/-1; grid-row: 4; max-width: none; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7%; align-items: center; padding: 0 0 15px }
+  .prints .picture, .prints .picture:last-child { width: 100%; grid-row: auto; margin: 0 }
+  .prints .picture:last-child { margin-top: 28% }
+  .prints.tower-pair, .prints.ramparts-pair { padding-top: 0 }
+  .album .gallery .picture { min-width: 0 }
+  .service-list dd { margin-left: .55em }
+  nav a { padding-block: 4px }
+  #transport:not(:empty) { display: inline-block }
+}
+
+/* Let each rotating frame fit its own photo, including tall portraits. */
+.layout .prints .picture img, .layout.home .picture img {
+  display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: cover;
+}
+.prints, .home .right, .home .left { align-items: start }
+.picture[data-photo="pines"]::after { opacity: .12 }
+.prints .picture.pines:not([data-photo="pines"])::after { opacity: .48 }
