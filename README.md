@@ -1,4 +1,4 @@
-<h1 align="center">✠ Phronema.xyz ✠</h1>
+<h1 align="center">Phronema.xyz</h1>
 
 <p align="center"><em>My little corner of the web</em></p>
 
