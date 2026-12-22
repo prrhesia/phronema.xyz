@@ -367,11 +367,68 @@ footer { min-width: 0; line-height: 1.65; text-wrap: balance }
   .qr img { height: auto }
   .contact code { overflow-wrap: anywhere; word-break: break-all; -webkit-user-select: all }
   .layout .inner { padding: 20px 5% }
-  .service-links a { white-space: normal }
-  .service-links { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center }
+  .service-links a { display: flex; align-items: center; justify-content: center; gap: .25em; min-height: 44px; white-space: normal }
+  .contact summary { min-height: 44px; padding-block: .45em }
+  .service-links { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; row-gap: 0; padding-block: .25em }
 }
 @media (max-width: 365px) {
   nav { grid-template-columns: repeat(2, auto) }
   nav a:last-child { grid-column: 1/-1; justify-self: center }
-  .service-links { grid-template-columns: 1fr }
+}
+
+.album .crest { display: none }
+
+/* Portrait phones: menu and prints share the top, then the page scrolls as one. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .layout {
+    grid-template-columns: clamp(128px, 40vw, 190px) minmax(0, 1fr);
+    grid-template-rows: repeat(2, auto);
+    column-gap: clamp(16px, 5vw, 36px);
+  }
+  nav {
+    grid-area: 1 / 1 / 3 / 2;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-evenly;
+    align-self: stretch;
+    padding: 6px clamp(7px, 2vw, 14px);
+    font-size: clamp(17px, 5vw, 23px);
+  }
+  nav a:last-child { justify-self: stretch }
+  main { grid-row: 3 }
+  .prints { display: contents }
+  .prints .picture, .home .rider, .layout.home .offset {
+    grid-area: 1 / 2;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, 190px);
+    margin: 0;
+  }
+  .layout .prints .picture:last-child, .layout.home .offset {
+    grid-area: 2 / 2;
+    width: min(92%, 176px);
+    margin: 0;
+    justify-self: start;
+  }
+  .layout .favorites { grid-row: 4 }
+  .layout.home .lower { justify-self: center }
+  .contact .correspondence { grid-row: 5 }
+  .home .share { grid-row: 4 }
+  .home .favorites { grid-template-columns: 88px }
+  .album .crest {
+    display: block;
+    margin: 0;
+    grid-area: 1 / 2;
+    align-self: end;
+    justify-self: center;
+    width: min(85%, 144px);
+  }
+  .layout.album .favorites {
+    grid-area: 2 / 2;
+    grid-template-columns: 88px;
+    align-self: start;
+  }
+  .layout:not(.home):not(.contact) footer { grid-row: 5 }
+  .layout.album footer { grid-row: 4 }
+  .weight { white-space: nowrap }
+  .contact main p { text-wrap: balance }
 }

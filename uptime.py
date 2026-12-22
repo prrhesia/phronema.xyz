@@ -19,6 +19,8 @@ def reading():
         monitor = json.loads(data)
     finally:
         connection.close()
+    if not isinstance(monitor, dict):
+        raise ValueError("Invalid Statping response")
     value = monitor.get("online_7_days")
     if (monitor.get("id") != 17 or monitor.get("public") is not True
             or type(value) not in (int, float) or not 0 <= value <= 100):

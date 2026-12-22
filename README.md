@@ -51,7 +51,7 @@ sha256sum -c phronema.tar.gz.sha256
 
 The footer updates the page weight as photos change. The [uptime reader](uptime.py) pulls the public Homepage monitor from Statping. Run `python3 uptime.py` in the repository root for an optional local reading. The preview serves only the percentage and timestamp at `/uptime.json`. After an hour without a refresh the footer omits the reading. The Status link always works without JavaScript.
 
-Only the contents of the packaged `phronema/` directory belong in the document root. See [deployment instructions](DEPLOY.md) for Debian 13, nginx, gzip and optional HTTP/3.
+Only the contents of the packaged `phronema/` directory belong in the document root. See [deployment instructions](DEPLOY.md) for Debian 13, nginx, gzip and the Statping timer.
 
 ---
 

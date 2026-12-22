@@ -37,7 +37,7 @@ class UptimeTests(TestCase):
                 self.monitor(**fields)
 
     def test_reject_bad_responses(self):
-        for body in (b'not JSON', b'x' * 8193):
+        for body in (b'not JSON', b'null', b'[]', b'x' * 8193):
             self.response.read.return_value = body
             with self.assertRaises(ValueError):
                 uptime.reading()
