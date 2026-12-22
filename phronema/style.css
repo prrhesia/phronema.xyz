@@ -115,6 +115,7 @@ summary { cursor: pointer }
   nav { grid-row: 1 }
   main { grid-row: 2 }
   .correspondence { grid-row: 4 }
+  .contact .prints { grid-row: 5; padding-top: 0 }
   footer { grid-row: 6 }
   #uptime { white-space: nowrap }
   nav, main, footer { grid-column: 1/-1 }
