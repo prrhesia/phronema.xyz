@@ -1,13 +1,8 @@
 (() => {
   const footer = document.querySelector('footer');
-  if (location.protocol === 'https:') {
-    const nav = performance.getEntriesByType?.('navigation')[0];
-    document.getElementById('transport').textContent =
-      ' | ' + (nav?.nextHopProtocol === 'h3' ? 'HTTP/3/QUIC' : 'HTTPS') + ' Secured';
-  }
-  if (!footer.dataset.photos) return;
   const photos = JSON.parse(footer.dataset.photos);
   const frames = document.querySelectorAll('a.picture');
+  const badges = document.querySelectorAll('.favorites [data-rotate]');
   function rotate() {
     let start = Math.floor(Math.random() * photos.length);
     try {
@@ -15,6 +10,7 @@
       start = Number.isSafeInteger(saved) && saved >= 0 ? saved % photos.length : 0;
       sessionStorage.setItem('photoIndex', (start + 5) % photos.length);
     } catch {} // Random selection when browser storage is disabled.
+    badges.forEach((badge, i) => { badge.hidden = i !== start % badges.length; });
     let bytes = Number(footer.dataset.base);
     frames.forEach((frame, i) => {
       const [name, alt, width, height, size] = photos[(start + i) % photos.length];

@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DgPIGj183qBftDCbfdcdQgBTPE6yIYMlgBNA++ntEOY='; img-src 'self'; font-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'sha256-foS+hHkvsWmcf2h0CNq2x1sflnu0F+YuqkROnJEyMPM='; img-src 'self'; font-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact ~ Phronema.xyz</title>
-<link rel="icon" href="favicon.ico">
-<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=3">
+<link rel="icon" href="favicon.ico?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="george.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/rss+xml" title="Phronema" href="index.xml">
 </head>
@@ -18,6 +21,7 @@
 <a href="./">🏡 Home</a>
 <a href="posts/">📜 Posts</a>
 <a href="services.html">🛠️ Services</a>
+<a href="https://status.phronema.xyz/">📊 Status</a>
 <a href="gallery.html">🖼️ Gallery</a>
 <a href="about.html">📖 About</a>
 <a href="contact.html" aria-current="page">✉️ Contact</a>
@@ -33,6 +37,8 @@
 <h1>Contact</h1>
 <div class="rule" aria-hidden="true">+</div>
 <p><em>This is a personal site. Please skip the sales pitches.</em></p>
+<h2><img class="logo" width="32" height="32" alt="" src="images/github.svg">GitHub</h2>
+<p>See all my projects, <a href="https://github.com/prrhesia"><u>follow my GitHub</u></a>.</p>
 <h2><img class="logo" width="32" height="32" alt="" src="images/simplex.svg">SimpleX</h2>
 <p>For quick messages, <a href="https://smp14.simplex.im/a#qflVTCTEIprVWHC72VSLDYd6RUQrIgSMTSS-OyGmfk4">connect on SimpleX</a> or <a href="webb/simplex.png">open the QR code</a>.</p>
 <h2 id="email">Email</h2>
@@ -55,8 +61,19 @@ F5137632 1CB34268 7157D963 A290A02B</code>
   <a class="frame qr" href="webb/ownerxmr.png"><img src="webb/ownerxmr.png" alt="Enlarge QR code for"> Monero</a>
   <a class="frame qr" href="webb/bitcoin-qr.png"><img src="webb/bitcoin-qr.png" alt="Enlarge QR code for"> Bitcoin</a>
 </aside>
-<footer>+ <a href="https://phronema.xyz">https://phronema.xyz</a> | 109KB Page<span id="transport"></span> +</footer>
-<script>if(location.protocol==="https:"){const n=performance.getEntriesByType?.("navigation")[0];document.getElementById("transport").textContent=" | "+(n?.nextHopProtocol==="h3"?"HTTP/3/QUIC":"HTTPS")+" Secured"}</script>
+<footer>+ <a href="https://phronema.xyz">https://phronema.xyz</a> | 119KB Page<span id="uptime"></span> +</footer>
+<script>fetch('/uptime.json', {credentials: 'omit', redirect: 'error'})
+  .then(response => response.ok && response.json())
+  .then(({percent, updated}) => {
+    const age = Date.now() / 1000 - updated;
+    if (!Number.isInteger(updated) || age < -60 || age >= 3600 ||
+        !Number.isFinite(percent) || percent < 0 || percent > 100) return;
+    const link = document.createElement('a');
+    link.href = 'https://status.phronema.xyz/';
+    link.textContent = percent + '% Uptime last 7 days';
+    if (percent <= 65) link.className = 'low';
+    document.getElementById('uptime').append(' | ', link);
+  }).catch(() => {}); // Status is still available in the menu.</script>
 </div>
 </body>
 </html>

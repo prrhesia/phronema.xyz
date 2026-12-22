@@ -2,6 +2,9 @@
 import gzip, hashlib, io, subprocess, sys, tarfile
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Run with Python assertions enabled")
+
 root = Path('phronema')
 subprocess.run([sys.executable, 'check.py'], check=True)
 files = {}

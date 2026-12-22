@@ -6,9 +6,9 @@
 * { box-sizing: border-box }
 body {
   margin: 0;
-  background: #1b1817 url(images/damask.svg) center / 196px auto;
+  background: #1b1817 url(images/damask.svg) center / clamp(148px, 11.65vw, 196px) auto;
   color: #f4debd;
-  font: bold clamp(18px, 1.67vw, 22px)/1.4 "Times New Roman", serif;
+  font: bold clamp(18px, 1.31vw, 22px)/1.4 "Times New Roman", serif;
   text-shadow: 2px 2px 1px black;
 }
 .layout {
@@ -59,8 +59,7 @@ h1 {
 .rule:before, .rule:after { content: ""; height: 1px; background: #a98054; width: 36% }
 .picture { display: block; padding: 3px; background: #160f0c }
 .picture:hover { border-color: bisque }
-.picture img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover }
-.layout > .picture img, .right .picture:first-child img { aspect-ratio: 4/5 }
+.picture img { display: block; width: 100%; height: auto; object-fit: contain }
 .left, .right { display: grid; gap: clamp(20px, 4vh, 40px); grid-row: 1/3; min-width: 0 }
 .right { grid-column: 3; padding-top: 1em }
 .left { grid-column: 1 }
@@ -76,7 +75,7 @@ h1 {
 @media (max-width: 1050px) {
   .favorites { grid-template-columns: 88px }
 }
-@media (max-width: 749px) {
+@media (max-width: 899px) {
   .favorites { grid-row: 3; align-self: center }
 }
 .share { display: grid; gap: 4px; width: fit-content; padding: 9px; margin: 0 auto }
@@ -93,7 +92,6 @@ footer a { color: inherit; text-decoration: underline; text-underline-offset: .1
 .gallery, .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px auto }
 .gallery a { width: 47%; text-decoration: none }
 figure { margin: 0; border: 1px solid #926d46; background: #211915 }
-.gallery img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block }
 figcaption { padding: 6px; font-style: italic }
 code { display: block; overflow-wrap: anywhere; font-size: 15px; font-weight: normal }
 details { margin-top: 24px }
@@ -106,7 +104,7 @@ summary { cursor: pointer }
   .crest { width: 90px }
   .home main { margin-top: 12px }
 }
-@media (max-width: 749px) {
+@media (max-width: 899px) {
   .layout {
     width: min(calc(100% - 44px), 600px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -114,11 +112,16 @@ summary { cursor: pointer }
     padding: 22px 0 30px;
   }
   .left, .right { display: contents }
+  nav { grid-row: 1 }
+  main { grid-row: 2 }
+  .correspondence { grid-row: 4 }
+  footer { grid-row: 6 }
+  #uptime { white-space: nowrap }
   nav, main, footer { grid-column: 1/-1 }
-  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 17px }
+  nav { grid-template-columns: repeat(3, auto); justify-content: space-evenly; gap: 0 .35em; padding: 6px; font-size: clamp(16px, 4.3vw, 19px) }
+  nav a { display: flex; align-items: center; min-height: 44px }
   .home main { margin: 0 }
-  .picture, .share { grid-row: 3; width: 100%; margin: 0; align-self: center }
-  .right .picture:first-child img, .layout > .picture img { aspect-ratio: 4/3 }
+  .home .picture, .share { grid-row: 3; width: 100%; margin: 0; align-self: center }
   .ridge, .share { grid-row: 4 }
   .share { width: fit-content; justify-self: center }
   .layout > .picture { grid-column: 1/-1; width: 58%; justify-self: center }
@@ -126,7 +129,7 @@ summary { cursor: pointer }
   footer { font-size: clamp(14px, 4vw, 18px) }
 }
 @media (max-width: 440px) {
-  nav { gap: 8px 12px; font-size: 16px }
+
   h1 { font-size: 13vw }
   .gallery a { width: 100% }
   .inner h1 { font-size: 9vw }
@@ -151,7 +154,7 @@ summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
   user-select: all;
 }
 .contact details p { margin-bottom: 0 }
-@media (max-width: 749px) {
+@media (max-width: 899px) {
   .correspondence { grid-column: 1/-1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
 }
 @media (max-width: 540px) {
@@ -162,16 +165,16 @@ summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
 
 /* Button collection and the smaller sets under each menu */
 .favorites, .share { background: #241b16; gap: 7px; padding: 12px }
-:is(.buttons, .favorites, .share) a {
+:is(.buttons, .favorites, .share, .referral) a {
   display: block;
   box-shadow: 0 0 0 1px #130d09, 0 0 0 2px #715637, 2px 3px 0 1px #120b07;
 }
-:is(.buttons, .favorites, .share) a:is(:hover, :focus-visible) {
+:is(.buttons, .favorites, .share, .referral) a:is(:hover, :focus-visible) {
   outline: 2px solid #ffca89;
   outline-offset: 1px;
   filter: brightness(1.12);
 }
-@media (max-width: 749px) {
+@media (max-width: 899px) {
   .layout:not(.home) .favorites { grid-column: 1/-1; grid-template-columns: repeat(2, 88px) }
   .layout > .picture { grid-row: 4 }
 }
@@ -188,7 +191,7 @@ summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
 .service-list small { display: block; font-size: .85em; margin-top: .2em; color: burlywood }
 .service-list a { display: block }
 .service-list a:hover { text-decoration-thickness: 2px }
-.service-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1em; row-gap: .35em; font-size: .94em }
+.service-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-evenly; text-align: left; font-size: .94em }
 .service-links a { white-space: nowrap }
 /* Separate the service shortcuts from the welcome text. */
 .service-links {
@@ -201,13 +204,10 @@ summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
 }
 .home .service-links a { font-style: normal; font-size: .94em }
 @media (max-width: 1150px) {
-  .service-links { display: grid; grid-template-columns: auto auto; justify-content: space-evenly; text-align: left }
+  .service-links { grid-template-columns: auto auto }
 }
 @media (max-width: 390px) {
   .service-links { font-size: 15px; gap: .7em .5em; padding-inline: .35em }
-}
-@media (max-width: 345px) {
-  .service-links { grid-template-columns: auto }
 }
 
 /* Photo prints. The grain stays in the frame so full images open cleanly. */
@@ -218,7 +218,6 @@ summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
   background: url(images/grain.svg); mix-blend-mode: overlay;
   opacity: .48; pointer-events: none;
 }
-.picture.gallop img { aspect-ratio: 1.12 }
 .picture.music img { object-position: center bottom }
 /* Stagger each pair without clipping portrait photographs. */
 .album .gallery {
@@ -236,7 +235,6 @@ summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
 .album .gallery .gallop { width: 88%; justify-self: center }
 .album .gallery .music { width: 84%; justify-self: center }
 .album .gallery .pines { width: 90%; max-width: 248px; justify-self: end }
-.gallery .picture img, .layout > .picture.night img { aspect-ratio: auto; height: auto; object-fit: contain }
 .gallery .picture::after { bottom: 2.5em }
 .picture.pines::after { opacity: .12 }
 .gallery figcaption {
@@ -249,19 +247,23 @@ summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
   .album .gallery .picture { width: 86%; margin: 0; transform: none; align-self: flex-start }
   .album .gallery .picture:nth-child(even) { align-self: flex-end }
 }
-@media (min-width: 750px) {
+@media (min-width: 900px) {
   .album main { grid-column: 2/4; width: min(100%, 760px) }
   .album footer { grid-column: 2/4; width: min(100%, 760px) }
   .home { padding-block: 30px }
   .home main { margin-top: clamp(74px, 11vh, 130px); padding-block: 18px }
-  .home main p { margin-block: .75em }
-  .home .left { gap: clamp(52px, 8vh, 88px) }
+  .home main p { margin-block: .5em }
+  .home .crest { width: clamp(84px, 6.42vw, 108px); margin-bottom: 6px }
+  .home h1 { font-size: clamp(52px, 4.7vw, 79px) }
+  .home .service-links { margin-block: .65em; padding-block: .5em; row-gap: .25em }
+  footer { font-size: clamp(16px, 1.19vw, 20px) }
+  .home .left { gap: clamp(42px, 6vh, 68px) }
+  .home nav { line-height: 1.25 }
   .home .favorites { justify-self: end; margin-right: 0 }
   .home .lower { width: 89%; margin-left: -3% }
   .home .right { gap: clamp(64px, 10vh, 110px); padding-top: 1.6em }
   .home .rider { width: 88%; justify-self: start; margin-left: 2% }
   .home .offset { width: 80%; margin-left: 0; grid-row: 3 }
-  .home .offset img { aspect-ratio: 1; object-position: center 53% }
   .home .share { margin: 0 0 0 auto }
   .side { margin-top: 4em; width: 94%; justify-self: end }
   .side.night { margin-top: 8em }
@@ -270,41 +272,40 @@ summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
   .correspondence .qr:nth-child(2) { justify-self: start; margin-left: -5% }
   .correspondence .qr:last-child { justify-self: end; margin-right: 0 }
 }
-@media (max-width: 749px) {
-  .home .lower { grid-row: 5; grid-column: 1/-1; width: 82%; justify-self: end }
-  .home .offset { grid-row: 4 }
-  .home .right .rider img { aspect-ratio: 3/4 }
+@media (max-width: 899px) {
+  .layout.home .lower { grid-row: 5; grid-column: 1/-1; width: 82%; justify-self: end }
+  .layout.home .offset { grid-row: 4; grid-column: 1 }
+  .home .share { grid-column: 2 }
+  .home .favorites { grid-column: 1 }
+  .home .rider { grid-column: 2 }
   .album .gallery { gap: 18px 6% }
   .album .gallery a { grid-row: auto }
   .gallery figcaption { font-size: 15px }
-
 }
-@media (min-width: 750px) and (max-height: 780px) {
+@media (min-width: 900px) and (max-height: 700px) {
   .home { padding-block: 20px }
   .home main { margin-top: 66px; padding-block: 14px }
-  .home .crest { width: 90px; margin-bottom: 6px }
-  .home h1 { font-size: clamp(48px, 5vw, 68px) }
 
 }
 
 @media (min-width: 1060px) {
   .layout:not(.album) {
-    width: min(94%, 1440px);
-    grid-template-columns: minmax(0,1fr) min(49vw,635px) minmax(0,1fr);
+    width: clamp(min(94%, 1160px), 85.5%, 1440px);
+    grid-template-columns: minmax(0,1fr) clamp(min(49vw, 528px), 37.7vw, 635px) minmax(0,1fr);
     column-gap: clamp(48px, 6vw, 110px);
   }
-  .left, .right, .side, .correspondence { width: 100%; max-width: 225px }
+  .left, .right, .side, .correspondence { width: 100%; max-width: clamp(180px, 13.4vw, 225px) }
   .left { justify-self: start }
   .right, .correspondence { justify-self: end }
   .home .right { padding-top: 4.8vh }
   .home .offset { margin-left: -10% }
   .home .lower { margin-left: 16% }
   .home .favorites { justify-self: start }
-  .layout.home nav { width: fit-content; padding: .5em; gap: .08em }
-  .layout:not(.album) nav { font-size: min(2vw,28px) }
+  .layout.home nav { width: fit-content; padding: .5em; gap: .04em }
+  .layout:not(.album) nav { font-size: clamp(21px, 1.67vw, 28px) }
 }
 
-@media (min-width:750px) and (max-width:1059px) {
+@media (min-width:900px) and (max-width:1059px) {
   .layout.home { width: 95%; grid-template-columns: 1fr 50vw 1fr; column-gap: 4.5vw }
   .home nav { padding: .5em; font-size: 2.05vw }
   .home .favorites { grid-template-columns: repeat(2,minmax(0,88px)); padding: 8px }
@@ -315,9 +316,11 @@ summary { padding: .2em; border: 1px solid #926d46; background: #281d18 }
 }
 
 /* The website remains usable with scripting disabled. */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
-#transport { white-space: nowrap; color: #b6d29a }
+html { color-scheme: only dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+#uptime a { color: #b6d29a }
+#uptime a.low { color: #ffa69a }
 footer { min-width: 0; line-height: 1.65; text-wrap: balance }
+.bio p { text-wrap: balance }
 .bio a, .bio .host { font-style: italic }
 .bio .host { color: #eac283 }
 .service-list small a { text-decoration: underline; color: #efc390; overflow-wrap: anywhere; width: fit-content; max-width: 100% }
@@ -325,20 +328,19 @@ footer { min-width: 0; line-height: 1.65; text-wrap: balance }
 .prints { display: grid; width: 100%; max-width: 230px; justify-self: end; min-width: 0; gap: clamp(46px,9vh,112px); padding-top: 2em }
 .prints .picture { width: 87%; justify-self: end }
 .prints .picture:last-child { width: 78%; justify-self: start }
-.prints img, .album .gallery .picture img, .home .willows img { aspect-ratio: auto; height: auto; object-fit: contain }
 .prints.ramparts-pair { padding-top: .5em }
 .prints.ramparts-pair .picture:first-child { width: 100% }
 .prints.tower-pair { padding-top: 4em }
 .prints.tower-pair .tower, .prints.raindrops-pair .raindrops { justify-self: start }
 .prints.tower-pair .night, .prints.raindrops-pair .gallop { justify-self: end }
-@media (min-width: 750px) {
+@media (min-width: 900px) {
   .album .gallery .rider { width: 74%; justify-self: center }
   .album .gallery .raindrops, .album .gallery .tower { width: 88%; justify-self: center }
   .album .gallery .reflection { width: 95%; justify-self: end }
   .prints .picture:last-child { margin-left: -5% }
   .prints .night, .prints .gallop { margin-left: 0 }
 }
-@media (max-width: 749px) {
+@media (max-width: 899px) {
   .prints { grid-column: 1/-1; grid-row: 4; max-width: none; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7%; align-items: center; padding: 0 0 15px }
   .prints .picture, .prints .picture:last-child { width: 100%; grid-row: auto; margin: 0 }
   .prints .picture:last-child { margin-top: 28% }
@@ -346,13 +348,29 @@ footer { min-width: 0; line-height: 1.65; text-wrap: balance }
   .album .gallery .picture { min-width: 0 }
   .service-list dd { margin-left: .55em }
   nav a { padding-block: 4px }
-  #transport:not(:empty) { display: inline-block }
 }
 
-/* Let each rotating frame fit its own photo, including tall portraits. */
-.layout .prints .picture img, .layout.home .picture img {
-  display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: cover;
-}
 .prints, .home .right, .home .left { align-items: start }
 .picture[data-photo="pines"]::after { opacity: .12 }
 .prints .picture.pines:not([data-photo="pines"])::after { opacity: .48 }
+
+.favorites a[hidden] { display: none }
+.referral { display: grid; justify-items: center; gap: 8px }
+.referral img { display: block }
+.referral small { color: burlywood; font-size: .76em; font-style: italic }
+@media (max-width: 899px) {
+  .layout { align-content: start }
+  body { background-size: 196px auto }
+  .home .lower { max-width: 350px }
+  .home .picture, .qr, .favorites, .share { min-width: 0 }
+  .qr img { height: auto }
+  .contact code { overflow-wrap: anywhere; word-break: break-all; -webkit-user-select: all }
+  .layout .inner { padding: 20px 5% }
+  .service-links a { white-space: normal }
+  .service-links { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center }
+}
+@media (max-width: 365px) {
+  nav { grid-template-columns: repeat(2, auto) }
+  nav a:last-child { grid-column: 1/-1; justify-self: center }
+  .service-links { grid-template-columns: 1fr }
+}
