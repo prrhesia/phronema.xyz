@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="244" height="308" viewBox="0 0 244 308">
-  <rect width="244" height="308" fill="#1b1817"/>
+  <rect width="244" height="308" fill="#0d1b16"/>
   <defs>
     <g id="leaf">
       <path d="M0 0C-17-13-8-24-12-34Q-6-33-5-29Q-7-38 0-48Q7-38 5-29Q6-33 12-34C8-24 17-13 0 0"/>
-      <path fill="#1b1817" d="M0 0Q-2-17 0-34Q2-17 0 0"/>
+      <path fill="#0d1b16" d="M0 0Q-2-17 0-34Q2-17 0 0"/>
     </g>
     <g id="spray">
       <path d="M0 56C26 37 6 6 29-17C42-31 66-22 61-5C56 12 34 5 42-7C44-10 49-9 50-4C54-4 55-15 46-16C24-19 25 21 18 35Q14 45 0 56"/>
@@ -20,13 +20,13 @@
       <circle cx="79" cy="-22" r="2"/>
       <use xlink:href="#leaf" transform="translate(0 -89) rotate(27) scale(.65)"/>
     </g>
-    <g id="flower" fill="#2b2521">
+    <g id="flower" fill="#1d3025">
       <use xlink:href="#spray"/>
       <use xlink:href="#spray" transform="scale(-1 1)"/>
       <use xlink:href="#leaf" y="-2"/>
       <use xlink:href="#leaf" transform="translate(0 -90) scale(.8)"/>
       <path d="M0 2Q-11 17 0 39Q11 17 0 2M0 44L9 54L0 69L-9 54Z"/>
-      <circle cy="76" r="4"/>
+      <path fill="#554933" d="M0 69L2 76 7 73 4 78 12 80 4 82 7 87 2 84 0 93-2 84-7 87-4 82-12 80-4 78-7 73-2 76Z"/>
     </g>
   </defs>
   <use xlink:href="#flower" x="122" y="154"/>

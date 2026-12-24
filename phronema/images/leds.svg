@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="white"/><stop offset=".5" stop-color="#555"/><stop offset="1"/>
+    </radialGradient>
+    <mask id="fade"><circle r="10" fill="url(#glow)"/></mask>
+    <g id="led">
+      <circle r="10" fill="currentColor" mask="url(#fade)" opacity=".8"/>
+      <circle r="3.6" fill="currentColor" stroke="#281708" stroke-width=".6"/>
+      <circle r="2" fill="#fffed1" opacity=".7"/>
+      <circle cx="-.8" cy="-.8" r="1.1" fill="#fff"/>
+    </g>
+    <g id="edge">
+      <use href="#led" x="10" y="10" color="#ffbb48"/>
+      <use href="#led" x="30" y="10" color="#ff2427"/>
+      <use href="#led" x="50" y="10" color="#ffdc81"/>
+      <use href="#led" x="70" y="10" color="#20de68"/>
+      <use href="#led" x="90" y="10" color="#ffdc81"/>
+    </g>
+  </defs>
+  <use href="#edge"/>
+  <use href="#edge" transform="rotate(90 60 60)"/>
+  <use href="#edge" transform="rotate(180 60 60)"/>
+  <use href="#edge" transform="rotate(270 60 60)"/>
+</svg>

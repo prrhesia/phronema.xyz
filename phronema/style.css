@@ -6,7 +6,7 @@
 * { box-sizing: border-box }
 body {
   margin: 0;
-  background: #1b1817 url(images/damask.svg) center / clamp(148px, 11.65vw, 196px) auto;
+  background: #0e1c17 url(images/damask.svg) center / clamp(148px, 11.65vw, 196px) auto;
   color: #f4debd;
   font: bold clamp(18px, 1.31vw, 22px)/1.4 "Times New Roman", serif;
   text-shadow: 2px 2px 1px black;
@@ -431,4 +431,26 @@ footer { min-width: 0; line-height: 1.65; text-wrap: balance }
   .layout.album footer { grid-row: 4 }
   .weight { white-space: nowrap }
   .contact main p { text-wrap: balance }
+}
+
+/* Christmas */
+.home .rule { font: bold italic clamp(19px, 4.9vw, 25px)/1.6 "Times New Roman", serif; gap: .55em }
+.home .rule span { color: white; white-space: nowrap }
+.home .rule b { color: #ff6666 }
+@media (prefers-reduced-motion: no-preference) {
+  .home .rule span, .home .rule b { animation: merry 2s infinite }
+  .home .rule b { animation-delay: -1s }
+  @keyframes merry {
+    0%, 40%, 100% { color: white }
+    50%, 90% { color: #ff6666 }
+  }
+}
+main { position: relative }
+main::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 20px solid transparent;
+  border-image: url(images/leds.svg) 20 round;
+  pointer-events: none;
 }
