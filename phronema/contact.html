@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DgPIGj183qBftDCbfdcdQgBTPE6yIYMlgBNA++ntEOY='; img-src 'self'; font-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'sha256-Cp1FXgfnHjKOQmahnmZw5Sb69wDMWJrFoplmlHCgMRA='; img-src 'self'; font-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact ~ Phronema.xyz</title>
-<link rel="icon" href="favicon.ico">
-<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=3">
+<link rel="icon" href="favicon.ico?v=5">
+<link rel="icon" type="image/png" sizes="48x48" href="george.png?v=5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/rss+xml" title="Phronema" href="index.xml">
 </head>
@@ -16,23 +19,30 @@
 <div class="left">
 <nav aria-label="Main" class="frame">
 <a href="./">🏡 Home</a>
-<a href="posts/">📜 Posts</a>
-<a href="services.html">🛠️ Services</a>
 <a href="gallery.html">🖼️ Gallery</a>
+<a href="services.html">🛠️ Services</a>
 <a href="about.html">📖 About</a>
-<a href="contact.html" aria-current="page">✉️ Contact</a>
 <a href="webbuttons.html">🌐 Buttons</a>
+<a href="contact.html" aria-current="page">✉️ Contact</a>
+<a href="https://status.phronema.xyz/">📊 Status</a>
+<a href="posts/">📜 Posts</a>
 <a href="index.xml">📡 RSS Feed</a>
 </nav>
 <div class="frame favorites">
 <a href="https://xmpp.org"><img src="webb/xmpp.png" width="88" height="31" alt="XMPP"></a>
 <a href="https://getmonero.org"><img src="webb/monero.gif" width="88" height="31" alt="Monero"></a>
 </div>
+<div class="prints">
+<a class="picture bridge" href="photos/bridge.webp"><img src="photos/bridge-thumb.webp" width="510" height="386" alt="A suspension bridge over a river below a forested hillside" loading="lazy" decoding="async"></a>
+<a class="picture clearing" href="photos/clearing.webp"><img src="photos/clearing-thumb.webp" width="510" height="383" alt="Footprints crossing a snowy field framed by bare branches" loading="lazy" decoding="async"></a>
+</div>
 </div>
 <main class="frame inner">
 <h1>Contact</h1>
 <div class="rule" aria-hidden="true">+</div>
 <p><em>This is a personal site. Please skip the sales pitches.</em></p>
+<h2><img class="logo" width="32" height="32" alt="" src="images/github.svg">GitHub</h2>
+<p>See all my projects, <a href="https://github.com/prrhesia"><u>follow my GitHub</u></a>.</p>
 <h2><img class="logo" width="32" height="32" alt="" src="images/simplex.svg">SimpleX</h2>
 <p>For quick messages, <a href="https://smp14.simplex.im/a#qflVTCTEIprVWHC72VSLDYd6RUQrIgSMTSS-OyGmfk4">connect on SimpleX</a> or <a href="webb/simplex.png">open the QR code</a>.</p>
 <h2 id="email">Email</h2>
@@ -55,8 +65,50 @@ F5137632 1CB34268 7157D963 A290A02B</code>
   <a class="frame qr" href="webb/ownerxmr.png"><img src="webb/ownerxmr.png" alt="Enlarge QR code for"> Monero</a>
   <a class="frame qr" href="webb/bitcoin-qr.png"><img src="webb/bitcoin-qr.png" alt="Enlarge QR code for"> Bitcoin</a>
 </aside>
-<footer>+ <a href="https://phronema.xyz">https://phronema.xyz</a> | 109KB Page<span id="transport"></span> +</footer>
-<script>if(location.protocol==="https:"){const n=performance.getEntriesByType?.("navigation")[0];document.getElementById("transport").textContent=" | "+(n?.nextHopProtocol==="h3"?"HTTP/3/QUIC":"HTTPS")+" Secured"}</script>
+<footer data-base="103734" data-photos='[["willows","Willow branches framing a lake covered in lotus leaves",510,422,66176],["pavilion","Red pavilion reflected in a lily pond",412,550,29934],["music","A musician and listeners in a round landscape painting",510,542,35196],["raindrops","Water droplets on a backlit evergreen branch",510,608,59938],["tower","A gilded figure on a stone tower against the blue sky",468,610,53124],["night","City lights through a car window at night",510,680,26268],["ramparts","A stone wall tracing a ridge through blue mist",510,329,6262],["gallop","A dark horse at full gallop across the sand",480,445,25044],["pines","Painted eaves high above the rocks under a pine tree",570,760,186570],["reflection","The sky reflected in a pond beside a curved stone bank",510,593,60662],["winter","Bare branches over snow-covered shrubs",480,360,57374],["rider","A lone rider emerging from a cloud of dust",393,536,14292],["pandas","Pandas dozing on a log platform beneath trailing vines",510,616,92496],["bridge","A suspension bridge over a river below a forested hillside",510,386,38106],["rails","Elevated rails running into a building under broken clouds",505,680,44810],["lanterns","Golden rooflines rising in tiers against the night sky",510,327,38218],["clearing","Footprints crossing a snowy field framed by bare branches",510,383,46660]]'>+ <a href="https://phronema.xyz">https://phronema.xyz</a> | <span class="weight">189KB Page</span><span id="uptime"></span> +</footer>
+<script>fetch('/uptime.json', {credentials: 'omit', redirect: 'error'})
+  .then(response => response.ok && response.json())
+  .then(({percent, updated}) => {
+    const age = Date.now() / 1000 - updated;
+    if (!Number.isInteger(updated) || age < -60 || age >= 3600 ||
+        !Number.isFinite(percent) || percent < 0 || percent > 100) return;
+    const link = document.createElement('a');
+    link.href = 'https://status.phronema.xyz/';
+    link.textContent = percent + '% Uptime last 7 days';
+    if (percent <= 65) link.className = 'low';
+    document.getElementById('uptime').append(' | ', link);
+  }).catch(() => {}); // Status is still available in the menu.
+(() => {
+  const footer = document.querySelector('footer');
+  const photos = JSON.parse(footer.dataset.photos);
+  const frames = document.querySelectorAll('a.picture');
+  const badges = document.querySelectorAll('.favorites [data-rotate]');
+  function rotate() {
+    let start = Math.floor(Math.random() * photos.length);
+    try {
+      const saved = Number(sessionStorage.getItem('photoIndex'));
+      start = Number.isSafeInteger(saved) && saved >= 0 ? saved % photos.length : 0;
+      sessionStorage.setItem('photoIndex', (start + 5) % photos.length);
+    } catch {} // Random selection when browser storage is disabled.
+    badges.forEach((badge, i) => { badge.hidden = i !== start % badges.length; });
+    let bytes = Number(footer.dataset.base);
+    frames.forEach((frame, i) => {
+      const [name, alt, width, height, size] = photos[(start + i) % photos.length];
+      const img = frame.querySelector('img');
+      const stem = frame.getAttribute('href').split('photos/')[0] + 'photos/' + name;
+      frame.href = stem + '.webp';
+      frame.dataset.photo = name;
+      img.alt = alt;
+      img.width = width;
+      img.height = height;
+      img.src = stem + '-thumb.webp';
+      bytes += size;
+    });
+    footer.querySelector('.weight').textContent = Math.round(bytes / 1000) + 'KB Page';
+  }
+  rotate();
+  addEventListener('pageshow', event => { if (event.persisted) rotate(); });
+})();</script>
 </div>
 </body>
 </html>

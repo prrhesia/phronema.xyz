@@ -1,0 +1,18 @@
+[Unit]
+Description=Refresh Phronema public seven-day uptime
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=phronema-uptime
+StateDirectory=phronema-uptime
+StateDirectoryMode=0755
+WorkingDirectory=/var/lib/phronema-uptime
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/phronema/uptime.py
+TimeoutStartSec=20s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+CapabilityBoundingSet=

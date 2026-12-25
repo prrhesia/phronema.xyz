@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ANwQQrJbd3xKDhSgnq3e0evYmWyXDojcZEJP5XmgVns='; img-src 'self'; font-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'sha256-Cp1FXgfnHjKOQmahnmZw5Sb69wDMWJrFoplmlHCgMRA='; img-src 'self'; font-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phronema.xyz</title>
-<link rel="icon" href="favicon.ico">
-<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=3">
+<link rel="icon" href="favicon.ico?v=5">
+<link rel="icon" type="image/png" sizes="48x48" href="george.png?v=5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/rss+xml" title="Phronema" href="index.xml">
 </head>
@@ -16,12 +19,13 @@
 <div class="left">
 <nav aria-label="Main" class="frame">
 <a href="./" aria-current="page">🏡 Home</a>
-<a href="posts/">📜 Posts</a>
-<a href="services.html">🛠️ Services</a>
 <a href="gallery.html">🖼️ Gallery</a>
+<a href="services.html">🛠️ Services</a>
 <a href="about.html">📖 About</a>
-<a href="contact.html">✉️ Contact</a>
 <a href="webbuttons.html">🌐 Buttons</a>
+<a href="contact.html">✉️ Contact</a>
+<a href="https://status.phronema.xyz/">📊 Status</a>
+<a href="posts/">📜 Posts</a>
 <a href="index.xml">📡 RSS Feed</a>
 </nav>
 <a class="picture willows lower" href="photos/willows.webp"><img loading="lazy" src="photos/willows-thumb.webp" width="510" height="422" alt="Willow branches framing a lake covered in lotus leaves"></a>
@@ -29,13 +33,14 @@
 <a href="https://landchad.net"><img src="webb/landchad.gif" width="88" height="31" alt="LandChad"></a>
 <a href="https://debian.org"><img src="webb/debian.gif" width="88" height="31" alt="Debian"></a>
 <a href="https://github.com/gorhill/uBlock"><img src="webb/ublock.webp" width="88" height="31" alt="uBlock Origin"></a>
-<a href="https://xmpp.org"><img src="webb/xmpp.png" width="88" height="31" alt="XMPP"></a>
+<a data-rotate hidden href="https://my.racknerd.com/aff.php?aff=20092" rel="sponsored"><img src="webb/racknerd.gif" width="88" height="31" alt="RackNerd referral"></a>
+<a data-rotate href="https://xmpp.org"><img src="webb/xmpp.png" width="88" height="31" alt="XMPP"></a>
 </div>
 </div>
 <main class="frame">
-<img class="crest" src="images/st-george.webp" width="240" height="261" alt="St. George and the dragon">
+<img class="crest" src="images/st-george.webp?v=5" width="240" height="261" alt="St. George and the dragon">
 <h1>Phronema</h1>
-<p class="motto">“Guard yourself from means of mass blinding”</p>
+<p class="motto">“How can you live and have no story to tell?”<br>— Fyodor Dostoevsky</p>
 <div class="rule" aria-hidden="true">+</div>
 <p>Welcome to <a href="about.html">phronema.xyz</a>, <em>my little corner of the web</em>. Here are a few <a href="services.html">services</a> I host.</p>
 <div class="service-links" role="group" aria-label="My services">
@@ -43,29 +48,38 @@
 <a href="https://sc.phronema.xyz/"><span aria-hidden="true">🎧</span> SoundCloak</a>
 <a href="https://rssbrg.phronema.xyz/"><span aria-hidden="true">📡</span> RSS-Bridge</a>
 <a href="https://yarr.phronema.xyz/"><span aria-hidden="true">📰</span> Yarr</a>
+<a href="https://git.phronema.xyz/"><span aria-hidden="true">⚒️</span> Forgejo</a>
+<a href="https://cryptpad.phronema.xyz/"><span aria-hidden="true">📝</span> CryptPad</a>
 </div>
 <p>Read the <a href="posts/">posts</a>, browse the <a href="gallery.html">gallery</a>, or <a href="contact.html">get in touch</a>.</p>
 <p>You can also <a href="index.xml">subscribe via RSS</a>.</p>
 </main>
 <div class="right">
-<a class="picture rider" href="photos/rider.webp"><img loading="lazy" src="photos/rider-thumb.webp" width="393" height="536" alt="A lone rider emerging from a cloud of dust"></a>
-<a class="picture pavilion offset" href="photos/pavilion.webp"><img loading="lazy" src="photos/pavilion-thumb.webp" width="412" height="550" alt="Red pavilion reflected in a lily pond"></a>
+<a class="picture rider" href="photos/pavilion.webp"><img loading="lazy" src="photos/pavilion-thumb.webp" width="412" height="550" alt="Red pavilion reflected in a lily pond"></a>
+<a class="picture pavilion offset" href="photos/music.webp"><img loading="lazy" src="photos/music-thumb.webp" width="510" height="542" alt="A musician and listeners in a round landscape painting"></a>
 <div class="frame share">
 <a href="index.xml"><img src="webb/rss.png" width="88" height="31" alt="RSS feed"></a>
 <a href="mailto:?subject=Phronema.xyz&amp;body=https%3A%2F%2Fphronema.xyz%2F"><img src="webb/sendit.gif" width="88" height="31" alt="Send it to a friend!"></a>
 </div>
 </div>
-<footer data-base="084014" data-photos='[["willows","Willow branches framing a lake covered in lotus leaves",510,422,66176],["pavilion","Red pavilion reflected in a lily pond",412,550,29934],["music","A musician and listeners in a round landscape painting",510,542,35196],["raindrops","Water droplets on a backlit evergreen branch",510,608,59938],["tower","A gilded figure on a stone tower against the blue sky",468,610,53124],["night","City lights through a car window at night",510,680,26268],["ramparts","A stone wall tracing a ridge through blue mist",510,329,6262],["gallop","A dark horse at full gallop across the sand",480,445,25044],["pines","Painted eaves high above the rocks under a pine tree",570,760,186570],["reflection","The sky reflected in a pond beside a curved stone bank",510,593,60662],["winter","Bare branches over snow-covered shrubs",480,360,57374],["rider","A lone rider emerging from a cloud of dust",393,536,14292]]'>+ <a href="https://phronema.xyz">https://phronema.xyz</a> | <span class="weight">194KB Page</span><span id="transport"></span> +</footer>
-<script>(() => {
+<footer data-base="098949" data-photos='[["willows","Willow branches framing a lake covered in lotus leaves",510,422,66176],["pavilion","Red pavilion reflected in a lily pond",412,550,29934],["music","A musician and listeners in a round landscape painting",510,542,35196],["raindrops","Water droplets on a backlit evergreen branch",510,608,59938],["tower","A gilded figure on a stone tower against the blue sky",468,610,53124],["night","City lights through a car window at night",510,680,26268],["ramparts","A stone wall tracing a ridge through blue mist",510,329,6262],["gallop","A dark horse at full gallop across the sand",480,445,25044],["pines","Painted eaves high above the rocks under a pine tree",570,760,186570],["reflection","The sky reflected in a pond beside a curved stone bank",510,593,60662],["winter","Bare branches over snow-covered shrubs",480,360,57374],["rider","A lone rider emerging from a cloud of dust",393,536,14292],["pandas","Pandas dozing on a log platform beneath trailing vines",510,616,92496],["bridge","A suspension bridge over a river below a forested hillside",510,386,38106],["rails","Elevated rails running into a building under broken clouds",505,680,44810],["lanterns","Golden rooflines rising in tiers against the night sky",510,327,38218],["clearing","Footprints crossing a snowy field framed by bare branches",510,383,46660]]'>+ <a href="https://phronema.xyz">https://phronema.xyz</a> | <span class="weight">230KB Page</span><span id="uptime"></span> +</footer>
+<script>fetch('/uptime.json', {credentials: 'omit', redirect: 'error'})
+  .then(response => response.ok && response.json())
+  .then(({percent, updated}) => {
+    const age = Date.now() / 1000 - updated;
+    if (!Number.isInteger(updated) || age < -60 || age >= 3600 ||
+        !Number.isFinite(percent) || percent < 0 || percent > 100) return;
+    const link = document.createElement('a');
+    link.href = 'https://status.phronema.xyz/';
+    link.textContent = percent + '% Uptime last 7 days';
+    if (percent <= 65) link.className = 'low';
+    document.getElementById('uptime').append(' | ', link);
+  }).catch(() => {}); // Status is still available in the menu.
+(() => {
   const footer = document.querySelector('footer');
-  if (location.protocol === 'https:') {
-    const nav = performance.getEntriesByType?.('navigation')[0];
-    document.getElementById('transport').textContent =
-      ' | ' + (nav?.nextHopProtocol === 'h3' ? 'HTTP/3/QUIC' : 'HTTPS') + ' Secured';
-  }
-  if (!footer.dataset.photos) return;
   const photos = JSON.parse(footer.dataset.photos);
   const frames = document.querySelectorAll('a.picture');
+  const badges = document.querySelectorAll('.favorites [data-rotate]');
   function rotate() {
     let start = Math.floor(Math.random() * photos.length);
     try {
@@ -73,6 +87,7 @@
       start = Number.isSafeInteger(saved) && saved >= 0 ? saved % photos.length : 0;
       sessionStorage.setItem('photoIndex', (start + 5) % photos.length);
     } catch {} // Random selection when browser storage is disabled.
+    badges.forEach((badge, i) => { badge.hidden = i !== start % badges.length; });
     let bytes = Number(footer.dataset.base);
     frames.forEach((frame, i) => {
       const [name, alt, width, height, size] = photos[(start + i) % photos.length];

@@ -12,6 +12,9 @@ def version():
     return str(max(p.stat().st_mtime_ns for p in root.rglob('*')))
 
 class Preview(SimpleHTTPRequestHandler):
+    def list_directory(self, path):
+        self.send_error(404)
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
@@ -19,7 +22,11 @@ class Preview(SimpleHTTPRequestHandler):
     def do_GET(self):
         name = urlsplit(self.path).path
         file = Path(self.translate_path(name))
-        if name == '/__version':
+        if name == '/uptime.json':
+            cache = root.parent / 'uptime.json'
+            content = cache.read_bytes() if cache.is_file() else b'{}'
+            mime = "application/json"
+        elif name == '/__version':
             content = version().encode()
             mime = "text/plain"
         elif name.endswith(('/', '.html')) and (file / 'index.html' if file.is_dir() else file).is_file():
@@ -37,7 +44,7 @@ class Preview(SimpleHTTPRequestHandler):
             # Permit only this response's refresh script and loopback polling.
             preview = file.read_text().replace(
                 "script-src ",
-                f"connect-src 'self'; script-src 'nonce-{nonce}' ",
+                f"script-src 'nonce-{nonce}' ",
             )
             content = preview.replace('</body>', script + '</body>').encode()
             mime = "text/html; charset=utf-8"
@@ -53,4 +60,4 @@ class Preview(SimpleHTTPRequestHandler):
         if code != 200:
             super().log_request(code, size)
 
-ThreadingHTTPServer(('127.0.0.1', 8787), Preview).serve_forever()
+ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('PORT', '8787'))), Preview).serve_forever()
